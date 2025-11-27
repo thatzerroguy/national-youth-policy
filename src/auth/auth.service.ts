@@ -64,4 +64,35 @@ export class AuthService {
       );
     }
   }
+
+  async getUserById(id: string) {
+    const user = await this.db.query.userSchema.findFirst({
+      where: eq(userSchema.id, id),
+    });
+    if (!user) {
+      throw new HttpException('User not found', HttpStatus.NOT_FOUND);
+    }
+    return user;
+  }
+
+  async getUserByEmail(email: string) {
+    const user = await this.db.query.userSchema.findFirst({
+      where: eq(userSchema.email, email),
+    });
+    if (!user) {
+      throw new HttpException('User not found', HttpStatus.NOT_FOUND);
+    }
+    return user;
+  }
+
+  async getUserByIdcode(idcode: string) {
+    const user = await this.db.query.userSchema.findFirst({
+      where: eq(userSchema.idcode, idcode),
+    });
+    if (!user) {
+      throw new HttpException('User not found', HttpStatus.NOT_FOUND);
+    }
+    return user;
+  }
+
 }

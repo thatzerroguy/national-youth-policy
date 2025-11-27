@@ -25,7 +25,8 @@ export const RegisterSchema = z.object({
     .string()
     .nonoptional('Skills and area of interest is required'),
   years_of_experience: z
-    .string()
+    .int()
+    .min(0)
     .nonoptional('Years of experience is required'),
   terms: z
     .boolean()
